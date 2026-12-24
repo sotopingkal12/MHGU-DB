@@ -1,0 +1,6 @@
+{
+  "name": "MHGU Desk",
+  "description": "MHGU Desk — Katalog Senjata, Armor, Monster, Material & Build Simulator untuk Monster Hunter Generations Ultimate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

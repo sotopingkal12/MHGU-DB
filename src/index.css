@@ -1,0 +1,382 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="crt"], [data-theme="crt"] *));
+
+@theme {
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-desk-bg: var(--bg);
+  --color-desk-surface: var(--surface);
+  --color-desk-alt: var(--surface-alt);
+  --color-desk-nav: var(--nav-bg);
+  --color-desk-line: var(--border);
+  --color-desk-line-strong: var(--border-strong);
+  --color-desk-ink: var(--text);
+  --color-desk-muted: var(--text-muted);
+  --color-desk-accent: var(--accent);
+  --color-desk-accent-soft: var(--accent-soft);
+  --color-desk-accent-ink: var(--accent-ink);
+  --color-desk-ok: var(--ok);
+  --color-desk-warn: var(--warn);
+  --color-desk-bad: var(--bad);
+}
+
+/* ============================================================
+   Mac OS 8 / 9 PLATINUM — Three authentic gray appearances
+   1. station  -> Classic Platinum Silver + Blueberry Accent
+   2. ibm      -> Classic Mac OS 9 Graphite
+   3. crt      -> Workstation Night Slate
+   ============================================================ */
+
+:root,
+[data-theme="station"] {
+  --bg: #9aa0ad;                     /* Classic muted desktop backdrop */
+  --bg-dot: rgba(255, 255, 255, 0.14);
+  --surface: #dddddd;                /* Platinum window face */
+  --surface-alt: #cccccc;            /* Platinum pressed / header face */
+  --surface-well: #ffffff;           /* Classic sunken white well */
+  --surface-list: #f7f7f7;
+  --nav-bg: #e5e5e5;                 /* Menu bar & sidebar face */
+  --border: #9a9a9a;                 /* Mid-gray inner edge */
+  --border-strong: #262626;          /* Classic dark window/control outline */
+  --bevel-light: #ffffff;            /* Top/left highlight */
+  --bevel-dark: #888888;             /* Bottom/right shadow */
+  --stripe-light: #efefef;
+  --stripe-dark: #c4c4c4;
+  --text: #111111;
+  --text-muted: #4b4f56;
+  --accent: #336699;                 /* Classic Platinum Blueberry */
+  --accent-soft: rgba(51, 102, 153, 0.16);
+  --accent-ink: #ffffff;
+  --ok: #1f6b3a;
+  --ok-soft: rgba(31, 107, 58, 0.14);
+  --warn: #8a5600;
+  --warn-soft: rgba(138, 86, 0, 0.14);
+  --bad: #9c2222;
+  --bad-soft: rgba(156, 34, 34, 0.14);
+  --heat-1: #bfd8f2;
+  --heat-2: #7aaee0;
+  --heat-3: #f0c85c;
+  --heat-4: #df7736;
+  --heat-5: #ab2420;
+  --window-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+  color-scheme: light;
+}
+
+[data-theme="ibm"] {
+  --bg: #7f8794;                     /* Deeper graphite desktop */
+  --bg-dot: rgba(255, 255, 255, 0.12);
+  --surface: #d4d8de;                /* Mac OS 9 Graphite appearance */
+  --surface-alt: #c0c6cf;
+  --surface-well: #f8f9fb;
+  --surface-list: #eef0f4;
+  --nav-bg: #dde1e6;
+  --border: #8b929d;
+  --border-strong: #22262b;
+  --bevel-light: #f6f8fa;
+  --bevel-dark: #757d89;
+  --stripe-light: #e5e8ed;
+  --stripe-dark: #b6bcc6;
+  --text: #14171a;
+  --text-muted: #434952;
+  --accent: #4d5d73;                 /* Classic Mac OS 9 Graphite accent */
+  --accent-soft: rgba(77, 93, 115, 0.18);
+  --accent-ink: #ffffff;
+  --ok: #206238;
+  --ok-soft: rgba(32, 98, 56, 0.15);
+  --warn: #805200;
+  --warn-soft: rgba(128, 82, 0, 0.15);
+  --bad: #962222;
+  --bad-soft: rgba(150, 34, 34, 0.15);
+  --heat-1: #bfd4ec;
+  --heat-2: #769fc8;
+  --heat-3: #e8c052;
+  --heat-4: #d46d2f;
+  --heat-5: #a1201d;
+  --window-shadow: 2px 2px 0 rgba(0, 0, 0, 0.42);
+  color-scheme: light;
+}
+
+[data-theme="crt"] {
+  --bg: #1b1d22;
+  --bg-dot: rgba(255, 255, 255, 0.05);
+  --surface: #2d3138;
+  --surface-alt: #23262c;
+  --surface-well: #191c21;
+  --surface-list: #202329;
+  --nav-bg: #262930;
+  --border: #4d535e;
+  --border-strong: #0c0e11;
+  --bevel-light: #4a505b;
+  --bevel-dark: #14161a;
+  --stripe-light: #393e47;
+  --stripe-dark: #25282e;
+  --text: #eceef2;
+  --text-muted: #a8b0bc;
+  --accent: #d4a24c;                 /* Warm Amber/Brass on Graphite */
+  --accent-soft: rgba(212, 162, 76, 0.18);
+  --accent-ink: #14161a;
+  --ok: #5bc27e;
+  --ok-soft: rgba(91, 194, 126, 0.16);
+  --warn: #d4a24c;
+  --warn-soft: rgba(212, 162, 76, 0.18);
+  --bad: #e66a65;
+  --bad-soft: rgba(230, 106, 101, 0.18);
+  --heat-1: #2a3e59;
+  --heat-2: #2e5e8a;
+  --heat-3: #8c6a1f;
+  --heat-4: #b55422;
+  --heat-5: #b32d2d;
+  --window-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  button,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}
+
+/* Authentic Classic Mac OS 8/9 Platinum Desktop Wallpaper (subtle micro-stipple) */
+.desk-grid-bg {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(var(--bg-dot) 1px, transparent 1px),
+    radial-gradient(var(--bg-dot) 1px, transparent 1px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+
+/* Iconic Platinum Horizontal Pinstriped Title Bar */
+.platinum-titlebar {
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--stripe-light) 0px,
+    var(--stripe-light) 1px,
+    var(--stripe-dark) 1px,
+    var(--stripe-dark) 2px
+  );
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--bevel-light);
+}
+
+/* Classic Platinum Window Chrome */
+.platinum-window {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-dark),
+    var(--window-shadow);
+  border-radius: 0px;
+}
+
+/* Platinum Title Bar Square Widget (close / collapse box) */
+.platinum-box {
+  width: 14px;
+  height: 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0px;
+  flex-shrink: 0;
+}
+
+.platinum-box:active {
+  background-color: var(--surface-alt);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-dark),
+    inset -1px -1px 0 var(--bevel-light);
+}
+
+/* Platinum Raised Panel / Group Card */
+.panel-backlit {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-dark);
+  border-radius: 2px;
+}
+
+/* Platinum Sunken Field / Input / List Well */
+.panel-well {
+  background-color: var(--surface-well);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-dark),
+    inset -1px -1px 0 var(--bevel-light);
+  border-radius: 2px;
+}
+
+/* Platinum Elevated Modal / Floating Palette */
+.panel-elevated {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-dark),
+    4px 4px 0 rgba(0, 0, 0, 0.42);
+  border-radius: 0px;
+}
+
+/* Platinum Raised Push Button */
+.keycap-btn {
+  background: linear-gradient(180deg, var(--surface-list) 0%, var(--surface) 52%, var(--surface-alt) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-dark);
+  border-radius: 3px;
+  color: var(--text);
+  font-weight: 500;
+  transition: filter 90ms ease;
+}
+
+.keycap-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.keycap-btn:active:not(:disabled) {
+  background: var(--surface-alt);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-dark),
+    inset -1px -1px 0 var(--bevel-light);
+}
+
+/* Platinum Default Primary Button (with signature double bevel ring) */
+.keycap-accent {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.4),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.35),
+    0 0 0 1px var(--surface),
+    0 0 0 2px var(--border-strong);
+  border-radius: 3px;
+  font-weight: 600;
+  transition: filter 90ms ease;
+}
+
+.keycap-accent:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.keycap-accent:active:not(:disabled) {
+  box-shadow:
+    inset 1px 1px 0 rgba(0, 0, 0, 0.35),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.2),
+    0 0 0 1px var(--surface),
+    0 0 0 2px var(--border-strong);
+}
+
+/* Platinum Menu Bar Item */
+.platinum-menu-item {
+  transition: background-color 80ms ease, color 80ms ease;
+}
+.platinum-menu-item:hover {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Classic Platinum Scrollbar */
+.desk-scroll::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+.desk-scroll::-webkit-scrollbar-track {
+  background: var(--surface-alt);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: inset 1px 1px 0 var(--bevel-dark);
+}
+.desk-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--surface-list), var(--surface) 45%, var(--surface-alt));
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-dark);
+}
+
+.tabnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Guide prose clean styling */
+.guide-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+.guide-prose b {
+  font-weight: 600;
+  color: var(--text);
+}
+.guide-prose i {
+  font-style: italic;
+}
+
+/* Classic Platinum Barber-Pole Progress Stripe (subtle) */
+.platinum-progress-fill {
+  background-color: var(--accent);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.22) 0px,
+    rgba(255, 255, 255, 0.22) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

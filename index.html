@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id" data-theme="station">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MHGU Desk</title>
+    <meta
+      name="description"
+      content="MHGU Desk — Katalog Senjata, Armor, Monster, Material & Build Simulator untuk Monster Hunter Generations Ultimate."
+    />
+    <meta property="og:title" content="MHGU Desk" />
+    <meta
+      property="og:description"
+      content="Katalog Senjata, Armor, Monster, Material & Build Simulator untuk Monster Hunter Generations Ultimate."
+    />
+    <meta name="theme-color" content="#9aa0ad" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('mhgu_guild_theme');
+          if (t === 'sepia') t = 'ibm';
+          else if (t === 'amoled' || t === 'dark') t = 'crt';
+          else if (t !== 'station' && t !== 'ibm' && t !== 'crt') t = 'station';
+          document.documentElement.setAttribute('data-theme', t);
+          var mc = t === 'ibm' ? '#7f8794' : t === 'crt' ? '#1b1d22' : '#9aa0ad';
+          var el = document.querySelector('meta[name="theme-color"]');
+          if (el) el.setAttribute('content', mc);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
