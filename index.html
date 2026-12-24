@@ -38,8 +38,15 @@
       })();
     </script>
   </head>
-  <body>
-    <div id="root"></div>
+  <body style="margin:0;background:#9aa0ad;color:#111111;font-family:'IBM Plex Sans',sans-serif">
+    <div id="root">
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
+        <div style="max-width:420px;width:100%;background:#dddddd;border:1px solid #262626;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #888,2px 2px 0 rgba(0,0,0,.35);padding:16px;font-size:13px;line-height:1.5">
+          <strong>MHGU Desk sedang memuat…</strong><br />
+          Jika layar ini tidak berubah di GitHub Pages, pastikan <b>Settings → Pages → Source</b> diatur ke <b>GitHub Actions</b> (bukan <i>Deploy from a branch</i>), lalu tunggu workflow selesai di tab <b>Actions</b>.
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
