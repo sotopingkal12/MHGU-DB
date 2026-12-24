@@ -1,13 +1,17 @@
 {
+  "id": "./",
   "name": "MHGU Desk — Hunter's Compendium",
   "short_name": "MHGU Desk",
-  "description": "Kompendium Offline Monster Hunter Generations Ultimate (Armor, HBG, LBG, Bow, IG, Monster, Bahan & Kurikulum)",
+  "description": "Katalog Senjata, Armor, Monster, Material & Build Simulator Offline untuk Monster Hunter Generations Ultimate.",
+  "lang": "id",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#dddddd",
-  "theme_color": "#dddddd",
+  "theme_color": "#9aa0ad",
+  "categories": ["games", "utilities", "reference"],
   "icons": [
     {
       "src": "./icon-192.png",
