@@ -20,6 +20,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
   };
 
   private handleResetAndReload = () => {
+    const reload = () => window.location.reload();
     try {
       const keepTheme = localStorage.getItem('mhgu_guild_theme');
       const keepLang = localStorage.getItem('mhgu_guild_lang');
@@ -29,7 +30,24 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
     } catch {
       // ignore
     }
-    window.location.reload();
+    try {
+      const tasks: Promise<unknown>[] = [];
+      if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+        tasks.push(
+          navigator.serviceWorker
+            .getRegistrations()
+            .then((regs) => Promise.all(regs.map((r) => r.unregister()))),
+        );
+      }
+      if ('caches' in window && window.caches.keys) {
+        tasks.push(
+          window.caches.keys().then((keys) => Promise.all(keys.map((k) => window.caches.delete(k)))),
+        );
+      }
+      Promise.allSettled(tasks).then(reload);
+    } catch {
+      reload();
+    }
   };
 
   render() {

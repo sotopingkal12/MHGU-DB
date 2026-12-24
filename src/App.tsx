@@ -143,10 +143,15 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [commandOpen, inspector]);
 
-  // Register offline service worker silently
+  // Register offline service worker silently (bypass HTTP cache for sw.js checks)
   useEffect(() => {
     if ('serviceWorker' in navigator && import.meta.env.PROD) {
-      navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+      navigator.serviceWorker
+        .register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          reg.update().catch(() => undefined);
+        })
+        .catch(() => undefined);
     }
   }, []);
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="station">
+<html lang="id" data-theme="station" style="background:#9aa0ad">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -32,18 +32,78 @@
           else if (t !== 'station' && t !== 'ibm' && t !== 'crt') t = 'station';
           document.documentElement.setAttribute('data-theme', t);
           var mc = t === 'ibm' ? '#7f8794' : t === 'crt' ? '#1b1d22' : '#9aa0ad';
+          document.documentElement.style.background = mc;
           var el = document.querySelector('meta[name="theme-color"]');
           if (el) el.setAttribute('content', mc);
         } catch (e) {}
+
+        window.__mhguResetApp = function () {
+          var done = function () {
+            location.replace(location.pathname + '?r=' + Date.now());
+          };
+          try {
+            var tasks = [];
+            if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+              tasks.push(
+                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                }),
+              );
+            }
+            if ('caches' in window && window.caches.keys) {
+              tasks.push(
+                window.caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+                }),
+              );
+            }
+            Promise.allSettled(tasks).then(done);
+          } catch (e) {
+            done();
+          }
+        };
+
+        var showBootError = function (msg) {
+          var box = document.getElementById('mhgu-boot-err');
+          var txt = document.getElementById('mhgu-boot-err-msg');
+          if (box && txt) {
+            txt.textContent = String(msg || 'Gagal memuat skrip aplikasi.');
+            box.style.display = 'block';
+          }
+        };
+
+        window.addEventListener('error', function (ev) {
+          var msg = (ev && ev.message) || (ev && ev.target && ev.target.src ? 'Gagal memuat: ' + ev.target.src : '');
+          if (msg) showBootError(msg);
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          var r = ev && ev.reason;
+          var msg = (r && r.message) ? r.message : String(r || '');
+          if (msg) showBootError(msg);
+        });
+
+        setTimeout(function () {
+          var help = document.getElementById('mhgu-boot-help');
+          if (help) help.style.display = 'block';
+        }, 3500);
       })();
     </script>
   </head>
   <body style="margin:0;background:#9aa0ad;color:#111111;font-family:'IBM Plex Sans',sans-serif">
     <div id="root">
       <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
-        <div style="max-width:420px;width:100%;background:#dddddd;border:1px solid #262626;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #888,2px 2px 0 rgba(0,0,0,.35);padding:16px;font-size:13px;line-height:1.5">
-          <strong>MHGU Desk sedang memuat…</strong><br />
-          Jika layar ini tidak berubah di GitHub Pages, pastikan <b>Settings → Pages → Source</b> diatur ke <b>GitHub Actions</b> (bukan <i>Deploy from a branch</i>), lalu tunggu workflow selesai di tab <b>Actions</b>.
+        <div style="max-width:440px;width:100%;background:#dddddd;border:1px solid #262626;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #888,2px 2px 0 rgba(0,0,0,.35);padding:16px;font-size:13px;line-height:1.5">
+          <strong>MHGU Desk sedang memuat…</strong>
+          <div id="mhgu-boot-err" style="display:none;margin-top:10px;padding:8px;background:#fff;border:1px solid #262626;color:#9c2222;font-family:'IBM Plex Mono',monospace;font-size:11px;word-break:break-word">
+            <span id="mhgu-boot-err-msg"></span>
+          </div>
+          <div id="mhgu-boot-help" style="display:none;margin-top:10px">
+            <p style="margin:0 0 10px">Jika tampilan belum muncul (biasanya akibat cache Service Worker lama), klik tombol di bawah untuk membersihkan cache dan memuat ulang:</p>
+            <button type="button" onclick="window.__mhguResetApp && window.__mhguResetApp()" style="background:#336699;color:#fff;border:1px solid #262626;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">
+              Reset Cache &amp; Muat Ulang
+            </button>
+          </div>
         </div>
       </div>
     </div>
