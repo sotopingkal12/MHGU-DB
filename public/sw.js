@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mhgu-desk-v14.0';
+const CACHE_NAME = 'mhgu-desk-v14.1';
 const CORE_ASSETS = [
   './',
   './index.html',

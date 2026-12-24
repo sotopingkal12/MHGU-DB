@@ -71,9 +71,45 @@ function writeJson(key: string, val: unknown): void {
   }
 }
 
+function normalizeWishlistItem(raw: unknown, idx: number): WishlistItem | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const o = raw as Record<string, unknown>;
+  const title = String(o.title ?? o.name ?? o.label ?? '').trim();
+  if (!title) return null;
+  const rawType = String(o.type ?? 'item');
+  const type: WishlistItem['type'] =
+    rawType === 'weapon' || rawType === 'armor' || rawType === 'deco' ? rawType : 'item';
+  const rawMats = Array.isArray(o.mats) ? o.mats : Array.isArray(o.materials) ? o.materials : [];
+  const mats: string[] = rawMats
+    .map((m) => {
+      if (typeof m === 'string') return m.trim();
+      if (m && typeof m === 'object') {
+        const mo = m as Record<string, unknown>;
+        const n = String(mo.name ?? mo.n ?? '').trim();
+        const q = Number(mo.qty ?? mo.q ?? 1) || 1;
+        return n ? `${n} x${q}` : '';
+      }
+      return '';
+    })
+    .filter(Boolean);
+  return {
+    uid: String(o.uid ?? o.id ?? `${type}-${title.toLowerCase()}-${idx}`),
+    type,
+    title,
+    sub: String(o.sub ?? o.cat ?? ''),
+    mats,
+  };
+}
+
 export function loadWishlist(): WishlistItem[] {
-  const data = readJson<WishlistItem[]>(KEYS.wishlist, []);
-  return Array.isArray(data) ? data : [];
+  const data = readJson<unknown>(KEYS.wishlist, []);
+  if (!Array.isArray(data)) return [];
+  const out: WishlistItem[] = [];
+  for (let i = 0; i < data.length; i++) {
+    const norm = normalizeWishlistItem(data[i], i);
+    if (norm) out.push(norm);
+  }
+  return out;
 }
 
 export function saveWishlist(items: WishlistItem[]): void {
@@ -81,8 +117,13 @@ export function saveWishlist(items: WishlistItem[]): void {
 }
 
 export function loadMatDone(): Record<string, boolean> {
-  const data = readJson<Record<string, boolean>>(KEYS.matDone, {});
-  return data && typeof data === 'object' ? data : {};
+  const data = readJson<unknown>(KEYS.matDone, {});
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
+  const out: Record<string, boolean> = {};
+  for (const [k, v] of Object.entries(data as Record<string, unknown>)) {
+    out[k] = Boolean(v);
+  }
+  return out;
 }
 
 export function saveMatDone(map: Record<string, boolean>): void {
@@ -97,11 +138,40 @@ export function loadActiveBuild(): BuildState {
       return 'B';
     }
   })();
-  const data = readJson<BuildState | null>(KEYS.activeBuild, null);
-  if (data && data.pieces && data.decos && data.charm) {
-    return data;
-  }
-  return createEmptyBuild(fallbackCls);
+  const empty = createEmptyBuild(fallbackCls);
+  const data = readJson<Partial<BuildState> | null>(KEYS.activeBuild, null);
+  if (!data || typeof data !== 'object') return empty;
+  return {
+    id: typeof data.id === 'string' ? data.id : empty.id,
+    title: typeof data.title === 'string' ? data.title : empty.title,
+    cls: data.cls === 'G' ? 'G' : 'B',
+    weapon: data.weapon && typeof data.weapon === 'object' ? data.weapon : null,
+    pieces: data.pieces && typeof data.pieces === 'object' ? data.pieces : {},
+    charm:
+      data.charm && typeof data.charm === 'object'
+        ? {
+            name: String(data.charm.name ?? 'Charm'),
+            s1: String(data.charm.s1 ?? ''),
+            v1: Number(data.charm.v1 ?? 0) || 0,
+            s2: String(data.charm.s2 ?? ''),
+            v2: Number(data.charm.v2 ?? 0) || 0,
+            sl: Math.max(0, Math.min(3, Number(data.charm.sl ?? 0) || 0)),
+          }
+        : empty.charm,
+    decos:
+      data.decos && typeof data.decos === 'object'
+        ? {
+            weapon: Array.isArray(data.decos.weapon) ? data.decos.weapon : [],
+            Head: Array.isArray(data.decos.Head) ? data.decos.Head : [],
+            Chest: Array.isArray(data.decos.Chest) ? data.decos.Chest : [],
+            Arms: Array.isArray(data.decos.Arms) ? data.decos.Arms : [],
+            Waist: Array.isArray(data.decos.Waist) ? data.decos.Waist : [],
+            Legs: Array.isArray(data.decos.Legs) ? data.decos.Legs : [],
+            charm: Array.isArray(data.decos.charm) ? data.decos.charm : [],
+          }
+        : empty.decos,
+    sharpnessPlus: data.sharpnessPlus === 1 || data.sharpnessPlus === 2 ? data.sharpnessPlus : 0,
+  };
 }
 
 export function saveActiveBuild(b: BuildState): void {
@@ -114,8 +184,12 @@ export function saveActiveBuild(b: BuildState): void {
 }
 
 export function loadSavedBuilds(): BuildState[] {
-  const data = readJson<BuildState[]>(KEYS.savedBuilds, []);
-  return Array.isArray(data) ? data : [];
+  const data = readJson<unknown>(KEYS.savedBuilds, []);
+  if (!Array.isArray(data)) return [];
+  return data.filter(
+    (b): b is BuildState =>
+      Boolean(b) && typeof b === 'object' && typeof (b as BuildState).id === 'string' && typeof (b as BuildState).decos === 'object',
+  );
 }
 
 export function saveSavedBuilds(list: BuildState[]): void {

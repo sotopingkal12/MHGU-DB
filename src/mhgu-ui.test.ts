@@ -61,7 +61,7 @@ test('Entry HTML mounts Vite React app and keeps retro-gray pre-paint theme init
 
 test('Service worker caches v14 shell and compressed data files', () => {
   const sw = fs.readFileSync(path.join('public', 'sw.js'), 'utf8');
-  assert.match(sw, /mhgu-desk-v14\.0/);
+  assert.match(sw, /mhgu-desk-v14\.\d+/);
   assert.match(sw, /\/data\//);
 });
 

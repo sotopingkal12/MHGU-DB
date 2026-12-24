@@ -115,7 +115,16 @@ export function parseSkillString(str: string): Record<string, number> {
   return out;
 }
 
-export function parseMatLine(line: string): { name: string; qty: number; key: boolean } {
+export function parseMatLine(line: unknown): { name: string; qty: number; key: boolean } {
+  if (typeof line !== 'string') {
+    if (line && typeof line === 'object') {
+      const obj = line as Record<string, unknown>;
+      const rawName = String(obj.name ?? obj.n ?? '').trim();
+      const rawQty = Number(obj.qty ?? obj.q ?? 1) || 1;
+      return { name: rawName, qty: rawQty, key: false };
+    }
+    return { name: '', qty: 0, key: false };
+  }
   const isKey = /^\[Key\]\s*/i.test(line);
   const clean = line.replace(/^\[Key\]\s*/i, '').trim();
   const m = clean.match(/^(.+?)\s+x(\d+)(?:\s*\(.*\))?$/i);
@@ -478,10 +487,12 @@ export function computeWeaponEfr(raw: number, aff: number, sharpnessLabel?: stri
 
 export function aggregateWishlistMats(items: { mats: string[] }[]): Array<{ name: string; qty: number }> {
   const map = new Map<string, number>();
+  if (!Array.isArray(items)) return [];
   for (const item of items) {
-    for (const line of item.mats || []) {
+    if (!item || !Array.isArray(item.mats)) continue;
+    for (const line of item.mats) {
       const parsed = parseMatLine(line);
-      if (!parsed.name) continue;
+      if (!parsed.name || parsed.qty <= 0) continue;
       map.set(parsed.name, (map.get(parsed.name) || 0) + parsed.qty);
     }
   }
